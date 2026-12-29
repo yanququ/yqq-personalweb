@@ -1,0 +1,425 @@
+/* =========================================================
+   第 3 步：名片样式
+   先在最上面集中放“设计变量”，下面统一引用，改主题只改这里。
+   ========================================================= */
+
+:root {
+  --bg: #f4f1e8;            /* 页面底色：暖纸色 */
+  --surface: #fffdf8;       /* 卡片底色 */
+  --ink: #18201b;           /* 正文颜色：接近黑的墨绿 */
+  --muted: #5b655d;         /* 次要文字颜色 */
+  --line: rgba(24, 32, 27, 0.14);
+  --line-strong: rgba(24, 32, 27, 0.28);
+  --accent: #246b4e;        /* 强调色：墨绿 */
+  --accent-strong: #123f2d;
+  --accent-soft: #e2eee6;
+  --focus: #c77a2a;         /* 键盘聚焦时的描边色 */
+  --page-max: 980px;        /* 内容最大宽度 */
+  --gutter: clamp(22px, 5vw, 44px);  /* 页面左右留白：随屏幕宽度变化 */
+}
+
+/* ---------- 基础重置 ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;   /* 设置宽度时把 padding、border 也算进去，布局更好算 */
+}
+
+html {
+  scroll-behavior: smooth;  /* 点页内导航时平滑滚动 */
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ink);
+  /* 右上角一团很淡的绿色光晕，其余是暖纸色底 */
+  background:
+    radial-gradient(60rem 32rem at 92% -8%, rgba(36, 107, 78, 0.13), transparent 62%),
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+p { margin: 0; }
+
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- 顶部：名字、介绍、按钮 ---------- */
+
+.hero {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: clamp(64px, 11vw, 132px) var(--gutter) clamp(44px, 7vw, 76px);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 22px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 5px rgba(36, 107, 78, 0.14);
+}
+
+.hero h1 {
+  font-size: clamp(3.4rem, 11vw, 6.6rem); /* 随屏幕宽度缩放的大标题 */
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+}
+
+.tagline {
+  max-width: 34em;
+  margin-top: 26px;
+  font-size: clamp(1.04rem, 1.8vw, 1.25rem);
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.button:hover {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  transform: translateY(-2px);
+}
+
+.button-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.button-ghost:hover {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* ---------- 页内导航：滚动时会贴在顶部 ---------- */
+
+.toc {
+  position: sticky;   /* 滚动到它之后，吸附在视口顶部 */
+  top: 14px;
+  z-index: 20;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.toc ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: rgba(255, 253, 248, 0.8);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(24, 32, 27, 0.06);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.toc a {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.toc a:hover,
+.toc a:focus-visible {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+/* ---------- 主体：每一块内容左边是编号，右边是正文 ---------- */
+
+main {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 56px) var(--gutter) 0;
+}
+
+.section {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  column-gap: clamp(12px, 3vw, 36px);
+  row-gap: clamp(14px, 2vw, 20px);
+  padding: clamp(40px, 6vw, 68px) 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 88px;   /* 跳转过来时，给吸顶导航留出空间 */
+}
+
+.section-number {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  padding-top: 0.55em;
+  font-family: "Consolas", "SFMono-Regular", monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+
+.section > :not(.section-number) {
+  grid-column: 2;
+  margin: 0;
+}
+
+.section h2 {
+  font-size: clamp(1.55rem, 3vw, 2.05rem);
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+.section > p:not(.section-number) {
+  max-width: 65ch;   /* 一行别太长，读起来省力 */
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.9;
+}
+
+/* ---------- 技能：三行列表，用细线分隔 ---------- */
+
+.skills {
+  display: grid;
+  max-width: 65ch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills li {
+  display: grid;
+  grid-template-columns: 7.2em minmax(0, 1fr);
+  gap: 0.7em;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.skills li:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.skills strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ---------- 项目卡片 ---------- */
+
+.project-card {
+  display: grid;
+  gap: 14px;
+  max-width: 65ch;
+  padding: clamp(22px, 4vw, 34px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 18px 50px rgba(24, 32, 27, 0.06);
+}
+
+.project-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.project-head h3 {
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  letter-spacing: -0.02em;
+}
+
+.tag {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.project-card p {
+  max-width: 65ch;
+  color: var(--muted);
+  line-height: 1.85;
+}
+
+.project-card strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ---------- 页脚：深色收尾，通栏铺色 ---------- */
+
+.footer {
+  margin-top: clamp(48px, 8vw, 96px);
+  padding: clamp(40px, 6vw, 64px) max(var(--gutter), calc((100% - var(--page-max)) / 2 + var(--gutter)));
+  background: var(--ink);
+  color: var(--surface);
+  scroll-margin-top: 88px;
+}
+
+.footer h2 {
+  margin: 0 0 16px;
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--surface);
+}
+
+.contact-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.footer a {
+  color: var(--surface);
+  text-decoration-color: rgba(255, 253, 248, 0.4);
+  text-underline-offset: 4px;
+}
+
+.footer a:hover {
+  text-decoration-color: var(--surface);
+}
+
+.copyright {
+  margin: 0;
+  color: rgba(255, 253, 248, 0.55);
+  font-size: 0.83rem;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- 小屏幕（手机）适配 ---------- */
+
+@media (max-width: 680px) {
+  .section {
+    grid-template-columns: 1fr;
+    row-gap: 10px;
+  }
+
+  .section-number {
+    grid-column: 1;
+    grid-row: auto;
+    padding-top: 0;
+  }
+
+  .section > :not(.section-number) {
+    grid-column: 1;
+  }
+
+  .toc {
+    top: 8px;
+  }
+
+  .toc ul {
+    width: 100%;
+    justify-content: center;
+    gap: 2px;
+    border-radius: 20px;
+  }
+
+  .toc a {
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+
+  .skills li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+/* 偏好“减少动态效果”的用户：不要平滑滚动、不要悬停位移 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .button:hover {
+    transform: none;
+  }
+}
