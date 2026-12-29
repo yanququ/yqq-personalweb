@@ -3,10 +3,76 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>我的个人网站</title>
+    <meta name="description" content="【一句话介绍你的个人名片】" />
+    <title>你的名字 · 个人名片</title>
   </head>
   <body>
-    <h1>你好，我是……</h1>
-    <p>这里是我在互联网上的一小块地方，正在一点点搭起来。</p>
+    <!-- 第 2 步：搭好名片的内容结构。
+         带【】的是占位提示，之后换成你的真实内容；没有的内容可以先删掉。
+         注意：名片只放简历、邮箱、GitHub 这类职业相关外链，不放博客和工具区的链接。 -->
+
+    <header class="hero" id="top">
+      <p class="eyebrow">个人名片</p>
+      <h1>你的名字</h1>
+      <p class="tagline">【一句话介绍：你是谁、正在学什么、想做什么】</p>
+      <p class="actions">
+        <a class="button" href="resume.pdf">下载简历 PDF（待放入）</a>
+        <a class="button button-ghost" href="mailto:you@example.com">发邮件</a>
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="名片内导航">
+      <ul>
+        <li><a href="#about">关于我</a></li>
+        <li><a href="#skills">技能</a></li>
+        <li><a href="#projects">项目与作品</a></li>
+        <li><a href="#contact">联系</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <section id="about" class="section">
+        <p class="section-number">01</p>
+        <h2>关于我</h2>
+        <p>【2–3 句话介绍你自己。可以写：你的背景、为什么选择跨考计算机、现在在学什么、下一步想做什么。】</p>
+        <p>【可选：一句能让人记住你的话，比如你的学习方式或兴趣。】</p>
+      </section>
+
+      <section id="skills" class="section">
+        <p class="section-number">02</p>
+        <h2>技能</h2>
+        <ul class="skills">
+          <li><strong>计算机基础：</strong>数据结构、计算机组成原理、操作系统、计算机网络（408）</li>
+          <li><strong>编程语言：</strong>C、Python（基础语法）</li>
+          <li><strong>正在学习：</strong>HTML、CSS、JavaScript、Git、Linux</li>
+        </ul>
+      </section>
+
+      <section id="projects" class="section">
+        <p class="section-number">03</p>
+        <h2>项目与作品</h2>
+        <p>【没有正式经历也没关系：这是你的第一个作品，就从“正在做的个人网站”写起。】</p>
+
+        <article class="project-card">
+          <header class="project-head">
+            <h3>个人网站</h3>
+            <p class="tag">进行中</p>
+          </header>
+          <p>【一句话：我想做一个什么样的个人网站，它有什么用。】</p>
+          <p><strong>我做了什么：</strong>【例如：从零搭建个人名片页，之后还会加入博客和自习室小工具。】</p>
+          <p><strong>技术：</strong>HTML、CSS、JavaScript、Git（陆续会用到的）</p>
+          <!-- 以后有更多作品时，复制这一整块 <article> 来写。 -->
+        </article>
+      </section>
+    </main>
+
+    <footer id="contact" class="footer">
+      <h2>联系我</h2>
+      <ul class="contact-list">
+        <li>邮箱：<a href="mailto:you@example.com">you@example.com（待填写）</a></li>
+        <li>GitHub：<a href="https://github.com/your-username">github.com/your-username（待填写）</a></li>
+      </ul>
+      <p class="copyright">© 2026 你的名字</p>
+    </footer>
   </body>
 </html>
