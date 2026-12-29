@@ -1,9 +1,10 @@
 /* =========================================================
-   第 3 步：名片样式
+   第 3–4 步：名片样式（含深浅色主题）
    先在最上面集中放“设计变量”，下面统一引用，改主题只改这里。
    ========================================================= */
 
 :root {
+  color-scheme: light;
   --bg: #f4f1e8;            /* 页面底色：暖纸色 */
   --surface: #fffdf8;       /* 卡片底色 */
   --ink: #18201b;           /* 正文颜色：接近黑的墨绿 */
@@ -16,6 +17,41 @@
   --focus: #c77a2a;         /* 键盘聚焦时的描边色 */
   --page-max: 980px;        /* 内容最大宽度 */
   --gutter: clamp(22px, 5vw, 44px);  /* 页面左右留白：随屏幕宽度变化 */
+  --glow: rgba(36, 107, 78, 0.13);
+  --accent-halo: rgba(36, 107, 78, 0.14);
+  --glass: rgba(255, 253, 248, 0.8);
+  --shadow-soft: 0 10px 30px rgba(24, 32, 27, 0.06);
+  --shadow-card: 0 18px 50px rgba(24, 32, 27, 0.06);
+  --footer-bg: #18201b;
+  --footer-fg: #fffdf8;
+  --footer-muted: rgba(255, 253, 248, 0.55);
+  --footer-line: rgba(255, 253, 248, 0.4);
+  --footer-border: transparent;
+}
+
+/* 第 4 步：深色主题。JS 给 <html> 设上 data-theme="dark" 时生效 */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1512;
+  --surface: #15201a;
+  --ink: #eef4ee;
+  --muted: #a8b6ac;
+  --line: rgba(238, 244, 238, 0.13);
+  --line-strong: rgba(238, 244, 238, 0.3);
+  --accent: #78cfa2;
+  --accent-strong: #a3e3c0;
+  --accent-soft: rgba(120, 207, 162, 0.14);
+  --focus: #f0a84b;
+  --glow: rgba(120, 207, 162, 0.12);
+  --accent-halo: rgba(120, 207, 162, 0.18);
+  --glass: rgba(21, 32, 26, 0.8);
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 18px 50px rgba(0, 0, 0, 0.28);
+  --footer-bg: #0a100d;
+  --footer-fg: #f4f1e8;
+  --footer-muted: rgba(244, 241, 232, 0.5);
+  --footer-line: rgba(244, 241, 232, 0.35);
+  --footer-border: rgba(238, 244, 238, 0.1);
 }
 
 /* ---------- 基础重置 ---------- */
@@ -39,7 +75,7 @@ body {
   color: var(--ink);
   /* 右上角一团很淡的绿色光晕，其余是暖纸色底 */
   background:
-    radial-gradient(60rem 32rem at 92% -8%, rgba(36, 107, 78, 0.13), transparent 62%),
+    radial-gradient(60rem 32rem at 92% -8%, var(--glow), transparent 62%),
     var(--bg);
   -webkit-font-smoothing: antialiased;
 }
@@ -76,11 +112,20 @@ a {
   padding: clamp(64px, 11vw, 132px) var(--gutter) clamp(44px, 7vw, 76px);
 }
 
+.hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-bottom: 22px;
+}
+
 .eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin: 0 0 22px;
+  margin: 0;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -93,7 +138,34 @@ a {
   height: 10px;
   border-radius: 50%;
   background: currentColor;
-  box-shadow: 0 0 0 5px rgba(36, 107, 78, 0.14);
+  box-shadow: 0 0 0 5px var(--accent-halo);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.83rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.theme-toggle-icon {
+  font-size: 1rem;
+  line-height: 1;
 }
 
 .hero h1 {
@@ -173,10 +245,10 @@ a {
   margin: 0;
   padding: 6px;
   list-style: none;
-  background: rgba(255, 253, 248, 0.8);
+  background: var(--glass);
   border: 1px solid var(--line);
   border-radius: 999px;
-  box-shadow: 0 10px 30px rgba(24, 32, 27, 0.06);
+  box-shadow: var(--shadow-soft);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
@@ -285,7 +357,7 @@ main {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 24px;
-  box-shadow: 0 18px 50px rgba(24, 32, 27, 0.06);
+  box-shadow: var(--shadow-card);
 }
 
 .project-head {
@@ -327,8 +399,9 @@ main {
 .footer {
   margin-top: clamp(48px, 8vw, 96px);
   padding: clamp(40px, 6vw, 64px) max(var(--gutter), calc((100% - var(--page-max)) / 2 + var(--gutter)));
-  background: var(--ink);
-  color: var(--surface);
+  background: var(--footer-bg);
+  color: var(--footer-fg);
+  border-top: 1px solid var(--footer-border);
   scroll-margin-top: 88px;
 }
 
@@ -337,7 +410,7 @@ main {
   font-size: clamp(1.6rem, 3vw, 2rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--surface);
+  color: var(--footer-fg);
 }
 
 .contact-list {
@@ -350,18 +423,18 @@ main {
 }
 
 .footer a {
-  color: var(--surface);
-  text-decoration-color: rgba(255, 253, 248, 0.4);
+  color: var(--footer-fg);
+  text-decoration-color: var(--footer-line);
   text-underline-offset: 4px;
 }
 
 .footer a:hover {
-  text-decoration-color: var(--surface);
+  text-decoration-color: var(--footer-fg);
 }
 
 .copyright {
   margin: 0;
-  color: rgba(255, 253, 248, 0.55);
+  color: var(--footer-muted);
   font-size: 0.83rem;
   letter-spacing: 0.02em;
 }
@@ -419,7 +492,8 @@ main {
     animation: none !important;
   }
 
-  .button:hover {
+  .button:hover,
+  .theme-toggle:hover {
     transform: none;
   }
 }

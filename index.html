@@ -4,16 +4,34 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="【一句话介绍你的个人名片】" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <script>
+      // 在页面画出来之前先决定主题，避免刷新时先闪一下亮色。
+      (() => {
+        try {
+          const saved = localStorage.getItem("theme");
+          const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.theme = saved || (systemDark ? "dark" : "light");
+        } catch {
+          // 浏览器禁用本地存储时，使用 CSS 默认的浅色主题。
+        }
+      })();
+    </script>
     <link rel="stylesheet" href="styles.css" />
     <title>你的名字 · 个人名片</title>
   </head>
   <body>
-    <!-- 第 2 步：搭好名片的内容结构。
-         带【】的是占位提示，之后换成你的真实内容；没有的内容可以先删掉。
+    <!-- 名片页（占位待填）。带【】的是占位提示，之后换成你的真实内容；没有的内容可以先删掉。
          注意：名片只放简历、邮箱、GitHub 这类职业相关外链，不放博客和工具区的链接。 -->
 
     <header class="hero" id="top">
-      <p class="eyebrow">个人名片</p>
+      <div class="hero-top">
+        <p class="eyebrow">个人名片</p>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换到深色模式">
+          <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+          <span id="theme-toggle-label">深色模式</span>
+        </button>
+      </div>
       <h1>你的名字</h1>
       <p class="tagline">【一句话介绍：你是谁、正在学什么、想做什么】</p>
       <p class="actions">
@@ -73,7 +91,8 @@
         <li>邮箱：<a href="mailto:you@example.com">you@example.com（待填写）</a></li>
         <li>GitHub：<a href="https://github.com/your-username">github.com/your-username（待填写）</a></li>
       </ul>
-      <p class="copyright">© 2026 你的名字</p>
+      <p class="copyright">© <span id="year">2026</span> 你的名字</p>
     </footer>
+    <script src="script.js" defer></script>
   </body>
 </html>
