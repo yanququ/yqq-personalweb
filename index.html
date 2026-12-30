@@ -5,15 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="【一句话介绍你的个人名片】" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+    <!-- 第 4 步：在页面第一次画出来之前，先决定用哪套主题，避免深色用户刷新时闪一下白。
+         这段要直接写在 HTML 里、放在 CSS 前面；等下面 script.js 加载再设置就晚了。
+         逻辑：有保存过的选择 → 用保存的；没有 → 看系统是深色还是浅色。 -->
     <script>
-      // 在页面画出来之前先决定主题，避免刷新时先闪一下亮色。
       (() => {
         try {
+          // getItem("theme") 可能得到 "dark"、"light" 或 null（没存过）。
           const saved = localStorage.getItem("theme");
+
+          // 问浏览器：系统当前是不是深色？.matches 是 true / false。
           const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-          document.documentElement.dataset.theme = saved || (systemDark ? "dark" : "light");
+
+          // a || b：a 有值就用 a，否则用 b。结果会是 "dark" 或 "light"。
+          const theme = saved || (systemDark ? "dark" : "light");
+
+          // 这会变成 <html data-theme="dark"> 或 data-theme="light"。
+          // styles.css 里的 html[data-theme="dark"] { ... } 就靠这个属性匹配。
+          document.documentElement.dataset.theme = theme;
         } catch {
-          // 浏览器禁用本地存储时，使用 CSS 默认的浅色主题。
+          // 浏览器禁用了本地存储时，读取可能报错；
+          // 这里什么都不做，页面会使用 CSS 默认的浅色主题。
         }
       })();
     </script>
@@ -27,6 +40,7 @@
     <header class="hero" id="top">
       <div class="hero-top">
         <p class="eyebrow">个人名片</p>
+        <!-- type="button" 表示普通按钮（不是提交表单）。文字和 aria-label 会被 script.js 更新。 -->
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换到深色模式">
           <span class="theme-toggle-icon" aria-hidden="true">☾</span>
           <span id="theme-toggle-label">深色模式</span>
@@ -93,6 +107,7 @@
       </ul>
       <p class="copyright">© <span id="year">2026</span> 你的名字</p>
     </footer>
+    <!-- 主题按钮的点击逻辑、年份更新都在 script.js 里，defer 表示 HTML 解析完再执行 -->
     <script src="script.js" defer></script>
   </body>
 </html>

@@ -29,9 +29,16 @@
   --footer-border: transparent;
 }
 
-/* 第 4 步：深色主题。JS 给 <html> 设上 data-theme="dark" 时生效 */
+/* =========================================================
+   第 4 步：深色主题变量
+   这里没有任何 JS 的颜色逻辑。JS 只做一件事：
+   给 <html> 加上 data-theme="dark"。
+   浏览器匹配到下面这个选择器后，会用这里的值覆盖上面 :root 的同名变量；
+   页面里所有用了 var(--bg)、var(--ink) 的地方就自动换色。
+   把 data-theme 改回 "light"（或删掉），就恢复浅色。
+   ========================================================= */
 html[data-theme="dark"] {
-  color-scheme: dark;
+  color-scheme: dark; /* 让滚动条等浏览器自带的控件也用深色 */
   --bg: #0e1512;
   --surface: #15201a;
   --ink: #eef4ee;
