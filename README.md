@@ -1,5 +1,7 @@
 # 个人网站
 
+GitHub 仓库：<https://github.com/yanququ/yqq-personalweb>
+
 这是我的个人网站项目。从零开始，一边做一边记录。
 
 ## 当前进度
@@ -8,7 +10,8 @@
 - [x] 第 2 步：名片内容结构 —— 先搭好版式，`【】` 里是待填的占位内容
 - [x] 第 3 步：用 CSS 给名片加样式 —— 配色、排版、手机适配
 - [x] 第 4 步：一点 JavaScript 与资源 —— 深浅色主题、自动年份、favicon
-- [ ] 第 5 步：推上 GitHub
+- [x] 第 5 步：推上 GitHub —— 公开仓库已建好并推送
+- [ ] 第 6 步：上线到 Cloudflare Pages
 
 ## 主题切换
 
