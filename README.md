@@ -1,5 +1,7 @@
 # 个人网站
 
+在线访问：<https://yqq-personalweb.pages.dev/>
+
 GitHub 仓库：<https://github.com/yanququ/yqq-personalweb>
 
 这是我的个人网站项目。从零开始，一边做一边记录。
@@ -11,11 +13,15 @@ GitHub 仓库：<https://github.com/yanququ/yqq-personalweb>
 - [x] 第 3 步：用 CSS 给名片加样式 —— 配色、排版、手机适配
 - [x] 第 4 步：一点 JavaScript 与资源 —— 深浅色主题、自动年份、favicon
 - [x] 第 5 步：推上 GitHub —— 公开仓库已建好并推送
-- [ ] 第 6 步：上线到 Cloudflare Pages
+- [x] 第 6 步：上线到 Cloudflare Pages —— 已可公开访问
 
 ## 主题切换
 
 点页面右上角的“深色模式 / 浅色模式”按钮即可切换。第一次访问时跟随系统的深浅色偏好；点过按钮后会记住你的选择（存在浏览器的 `localStorage` 里）。
+
+## 上线方式
+
+仓库的 `main` 分支已连接 Cloudflare Pages（项目名 `yqq-personalweb`）：每次把新提交 push 到 `main`，Cloudflare 会自动构建并部署。框架预设为“无”，构建命令为 `exit 0`，构建输出目录是仓库根目录。
 
 ## 学习笔记
 
