@@ -1,0 +1,60 @@
+---
+// 第 7 步：Astro 的“布局”组件。
+// 它负责所有页面共用的外壳：<head>、主题初始化脚本、<body> 的插槽、底部脚本。
+// 页面只需要把自己的正文放进 <BaseLayout> ... </BaseLayout> 里。
+//
+// 下面这行 import 会让 Astro 把全局样式打包进页面（相当于以前的 <link rel="stylesheet">）。
+import "../styles/global.css";
+
+// 页面通过 <BaseLayout title="..." description="..."> 传进来的值。
+// 没传时使用等号后面的默认值。
+const {
+  title = "你的名字 · 个人名片",
+  description = "【一句话介绍你的个人名片】",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- 第 4 步：在页面第一次画出来之前，先决定用哪套主题，避免深色用户刷新时闪一下白。
+         is:inline 表示这段脚本原样留在 HTML 里、放在样式前面；
+         等页面末尾的 /script.js 加载再设置就晚了。 -->
+    <script is:inline>
+      (() => {
+        try {
+          // getItem("theme") 可能得到 "dark"、"light" 或 null（没存过）。
+          const saved = localStorage.getItem("theme");
+
+          // 问浏览器：系统当前是不是深色？.matches 是 true / false。
+          const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+          // a || b：a 有值就用 a，否则用 b。结果会是 "dark" 或 "light"。
+          const theme = saved || (systemDark ? "dark" : "light");
+
+          // 这会变成 <html data-theme="dark"> 或 data-theme="light"。
+          // 全局样式里的 html[data-theme="dark"] { ... } 就靠这个属性匹配。
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          // 浏览器禁用了本地存储时，读取可能报错；
+          // 这里什么都不做，页面会使用 CSS 默认的浅色主题。
+        }
+      })();
+    </script>
+    <title>{title}</title>
+  </head>
+  <body>
+    <!-- <slot /> 是插槽：哪个页面用了这个布局，那个页面的正文就出现在这里。 -->
+    <slot />
+
+    <!-- 主题按钮的点击逻辑、年份更新都在 public/script.js 里。
+         is:inline：原样输出，不经过 Astro 打包；
+         defer：等 HTML 解析完再执行。 -->
+    <script is:inline src="/script.js" defer></script>
+  </body>
+</html>

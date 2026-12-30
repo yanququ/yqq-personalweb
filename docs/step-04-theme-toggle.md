@@ -1,6 +1,6 @@
 # 第 4 步复盘：深浅色主题是怎么拆出来的
 
-对应代码：[index.html](../index.html)、[script.js](../script.js)、[styles.css](../styles.css) 里的 `html[data-theme="dark"]` 那一段。
+对应代码（第 7 步搬进 Astro 后的新位置）：[首页模板](../src/pages/index.astro)、[布局与 head 脚本](../src/layouts/BaseLayout.astro)、[主题脚本](../public/script.js)、[全局样式](../src/styles/global.css) 里的 `html[data-theme="dark"]` 那一段。下文提到旧的 `index.html`、`styles.css` 时，对应的就是这些新文件。
 
 先记住一句话：
 

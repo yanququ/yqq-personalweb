@@ -3,7 +3,7 @@
 //
 // 先记住总原则：
 //   CSS 管“页面长什么样”；JS 管“什么时候换一套样子”。
-//   颜色本身全都在 styles.css 里，JS 不在代码里写任何颜色。
+//   颜色本身全都在 src/styles/global.css 里，JS 不在代码里写任何颜色。
 //   JS 只是在 <html> 上切换一个属性：
 //     <html data-theme="light">  → CSS 用默认的浅色变量
 //     <html data-theme="dark">   → CSS 用深色变量
